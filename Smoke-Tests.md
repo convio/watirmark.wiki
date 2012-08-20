@@ -43,7 +43,7 @@ end
 ```
 
 Rakefile 
-===
+---
 
 SmokeTest::cucumber_task and SmokeTest::rspec_task accept up to three arguments.
 
