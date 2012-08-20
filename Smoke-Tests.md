@@ -45,7 +45,7 @@ end
 Rakefile 
 ---
 
-SmokeTest::cucumber_task and SmokeTest::rspec_task accept up to three arguments.
+The SmokeTest::cucumber_task and SmokeTest::rspec_task methods accept up to three arguments.
 
 ```
 SmokeTest::cucumber_task(task_name, file_pattern, test_case_target)
