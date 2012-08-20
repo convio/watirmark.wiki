@@ -48,7 +48,7 @@ Rakefile
 The SmokeTest::cucumber_task and SmokeTest::rspec_task methods accept up to three arguments.
 
 ```
-SmokeTest::cucumber_task(task_name, file_pattern, test_case_target)
+SmokeTest::cucumber_task(task_name, file_pattern, test_case_target=:smoke)
 ```
 
 ##### task_name
@@ -58,5 +58,5 @@ This defines the task called from rake. You can also create dependent tasks pass
 '''
 ##### file_pattern
 This is a glob so it can be a single file or a file pattern (see http://www.ruby-doc.org/core-1.9.3/Dir.html#method-c-glob)
-##### test_case_target (optional, defaults to :smoke)
+##### test_case_target
 This is the name of the target to look for and run in your test cases
