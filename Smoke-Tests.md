@@ -13,7 +13,7 @@ require 'watirmark/rake/smoketest'
 SmokeTest::cucumber_task(:smoke, "features/**/*.feature")
 ```
 
-'rake smoke' would then run any cucumber tests tagged with @smoke. 
+'rake smoke' would then run any Cucumber tests tagged with @smoke. 
 
 ```
 Feature: Some Feature
@@ -32,7 +32,7 @@ require 'watirmark/rake/smoketest'
 SmokeTest::rspec_task(:smoke, "spec/**/*_spec.rb")
 ```
 
-'rake smoke' would then run any cucumber tests tagged with :smoke=>true. 
+'rake smoke' would then run any RSpec tests tagged with :smoke=>true. 
 
 ```
 describe "Some Test Scenario" do
@@ -46,6 +46,10 @@ Rakefile
 ===
 
 SmokeTest::cucumber_task and SmokeTest::rspec_task accept up to three arguments.
+
+```
+SmokeTest::cucumber_task(task_name, file_pattern, test_case_target)
+```
 
 ##### task_name
 This defines the task called from rake. You can also create dependent tasks passing it in as a hash, eg:
