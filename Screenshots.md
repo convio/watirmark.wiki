@@ -1,12 +1,12 @@
 Screenshots and Comparing to Masters
 ===
-There are a few places where we take screenshots and include them in the HTML output. This is simply:
+Taking snapshots in webdriver is simple.
 
 ```
 Page.browser.screenshot.save filename
 ```
 
-While this is great, there are times where we want to compare the output with a known-good master copy to make sure that nothing has changed. The Watirmark::Screenshot module was designed to handle this case. 
+This is great for debug and we're trying to get this functionality into all of our test html output. That said, there are times where we want to compare the output with a known-good master copy to make sure that nothing has changed. The Watirmark::Screenshot module was designed to handle this case. 
 
 ```
 require 'watirmark/screenshot'
@@ -15,11 +15,11 @@ master_snapshot = Watirmark::Screenshot::Master.new(master, screenshot)
 screenshot.md5.should == master_snapshot.md5
 ```
 
-A new configuration option 'create_master_snapshots' will generate new masters from your scripts if set to 'true'. This is useful when you have no existing masters and want to generate them first (just be sure to visually inspect the images to make sure they are what you expect)
+A new configuration option 'create_master_snapshots=true' will allow you to generate new masters from the current snapshots (just be sure to visually inspect the images and make sure they are what you expect)
 
 RSpec Usage
 ---
-First, add a shared_examples method to your runner:
+(1) Add a shared_examples method to your runner
 
 ```
 RSpec.configure do |runner|
@@ -35,7 +35,7 @@ RSpec.configure do |runner|
 end
 ```
 
-Then in your spec files, for any describe block, you can add the test to compare with a master
+(2) In your spec files you can add the test case, comparing the current screen contents with a master screenshot
 
 ```    
 it_behaves_like "screenshot" do
