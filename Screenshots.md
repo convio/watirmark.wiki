@@ -15,7 +15,7 @@ master_snapshot = Watirmark::Screenshot::Master.new(master, screenshot)
 screenshot.md5.should == master_snapshot.md5
 ```
 
-There's a new configuration option :create_master_snapshots that when set to true will generate new masters from your scripts, which is useful when you're starting out. 
+A new configuration option 'create_master_snapshots' will generate new masters from your scripts if set to 'true'. This is useful when you have no existing masters and want to generate them first (just be sure to visually inspect the images to make sure they are what you expect)
 
 RSpec Usage
 ---
