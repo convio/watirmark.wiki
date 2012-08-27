@@ -19,28 +19,23 @@ A new configuration option 'create_master_snapshots=true' will allow you to gene
 
 RSpec Usage
 ---
-Add a shared_examples method to your runner
+Add a #compare_screenshot method to your runner
 
 ```
 RSpec.configure do |runner|
-  runner.shared_examples "screenshot" do
-    specify "compare with master" do
-      raise "No master screenshot defined!" unless master
-      screenshot = Watirmark::Screenshot.take
-      master_snapshot = Watirmark::Screenshot::Master.new(master, screenshot)
-      screenshot.md5.should == master_snapshot.md5
-    end
+  def compare_screenshot(master)
+    raise "No master screenshot defined!" unless master
+    screenshot = Watirmark::Screenshot.take
+    master_snapshot = Watirmark::Screenshot::Master.new(master, screenshot)
+    screenshot.md5.should == master_snapshot.md5
   end
-
 end
 ```
 
-In your spec files you can add the test case, comparing the current screen contents with a master screenshot
+In your spec files you can add a call to the method, comparing the current screen contents with a master screenshot
 
 ```    
-it_behaves_like "screenshot" do
-  let(:master) {File.dirname(__FILE__) + "/masters/some-descriptive-filename.png"}
-end
+compare_screenshot File.dirname(__FILE__) + "/masters/some-descriptive-filename.png"
 ```
 
 
