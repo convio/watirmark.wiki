@@ -19,7 +19,7 @@ A new configuration option 'create_master_snapshots=true' will allow you to gene
 
 RSpec Usage
 ---
-(1) Add a shared_examples method to your runner
+Add a shared_examples method to your runner
 
 ```
 RSpec.configure do |runner|
@@ -35,7 +35,7 @@ RSpec.configure do |runner|
 end
 ```
 
-(2) In your spec files you can add the test case, comparing the current screen contents with a master screenshot
+In your spec files you can add the test case, comparing the current screen contents with a master screenshot
 
 ```    
 it_behaves_like "screenshot" do
