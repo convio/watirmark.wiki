@@ -12,7 +12,11 @@ This is great for debug and we're trying to get this functionality into all of o
 require 'watirmark/screenshot'
 screenshot = Watirmark::Screenshot.take
 master_snapshot = Watirmark::Screenshot::Master.new(master, screenshot)
-screenshot.md5.should == master_snapshot.md5
+unless screenshot.md5 == master_snapshot.md5
+   raise "Screenshots do not match:\n" + 
+         "   expected: #{File.expand_path(master_snapshot.filename)}\n" + 
+         "   got: #{File.expand_path(screenshot.filename)}"
+end
 ```
 
 A new configuration option 'create_master_snapshots=true' will allow you to generate new masters from the current snapshots (just be sure to visually inspect the images and make sure they are what you expect)
