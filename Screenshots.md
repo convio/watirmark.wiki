@@ -21,6 +21,8 @@ end
 
 A new configuration option 'create_master_snapshots=true' will allow you to generate new masters from the current snapshots (just be sure to visually inspect the images and make sure they are what you expect)
 
+The configuration options 'snapshotwidth=some_value' and 'snapshotheight=some_value' will allow you to specify the size of the window in pixels when the snapshot is taken. Once the snapshot is created the window size will be reverted to its original height and width. By default the values snapshotwidth=1000 and snapshotheight=1000.
+
 RSpec Usage
 ---
 Add a #compare_screenshot method to your runner
