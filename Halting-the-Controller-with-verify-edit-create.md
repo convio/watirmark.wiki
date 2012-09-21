@@ -2,12 +2,7 @@ This feature allows the tester to stop the controller during verify, edit, or cr
 
 For example: 
 ```
-c = DonationUser.new(
-  :lastname => "LOGINTEST1",
-  :creditcard => "Visa",
-  :zip => 78732
-  ...
-)
+c = DonationUser.new(DonationUserModel.new)
 ...
 c.verify_until {  DonationUserBillingView.zip.present?  }
 c.edit_until   {  DonationUserBillingView.zip.present?  }
