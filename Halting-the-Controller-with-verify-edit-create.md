@@ -21,5 +21,9 @@ The feature uses a checker that runs every time a button or link is clicked. Thi
 
 If the block of code is either empty or never evaluates to true, then the method will raise  `Watirmark::TestError, "Expected a stop condition but no stop conditon met!"`
 
-
-
+###verify_until  {  block  }
+This runs through the action verify until the block evaluates to true
+###edit_until  {  block  }
+This runs through the action edit until the block evaluates to true
+###create_until  {  block  }
+This runs through the action create until the block evaluates to true
