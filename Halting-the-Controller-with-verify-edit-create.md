@@ -3,11 +3,9 @@ This feature allows the tester to stop the controller during verify, edit, or cr
 For example: 
 ```
 c = DonationUser.new(DonationUserModel.new)
-...
 c.verify_until {  DonationUserBillingView.zip.present?  }
 c.edit_until   {  DonationUserBillingView.zip.present?  }
 c.create_until {  DonationUserBillingView.zip.present?  }
-...
 ```
 
 When the block, `DonationUserBillingView.zip.present?` evaluates to true, the controller will not populate_data or verify_data and will stay on the page.
