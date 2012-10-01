@@ -45,8 +45,17 @@ compare_screenshot File.dirname(__FILE__) + "/masters/some-descriptive-filename.
 
 Cucumber Usage
 ---
-TBD
 
+```    
+Then /^the screenshot should match (.+)/ do |filename|
+  if Watirmark::Configuration.instance.compare_screenshots
+    master = "features/masters/#{filename.strip.gsub(/\s+/,'_').gsub(/[\/\\]/, '-').downcase}.png"
+    screenshot = Watirmark::Screenshot.take
+    master_snapshot = Watirmark::Screenshot::MasterAlbum.new(master, screenshot)
+    Watirmark::Screenshot.compare_screenshots(master_snapshot, screenshot)
+  end
+end
+```
 
 
 
