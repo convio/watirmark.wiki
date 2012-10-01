@@ -11,11 +11,8 @@ This is great for debug and we're trying to get this functionality into all of o
 ```
 require 'watirmark/screenshot'
 screenshot = Watirmark::Screenshot.take
-master_snapshot = Watirmark::Screenshot::Master.new(master, screenshot)
-unless screenshot.md5 == master_snapshot.md5
-   raise "Screenshots do not match:\n" + 
-         "   expected: #{File.expand_path(master_snapshot.filename)}\n" + 
-         "   got: #{File.expand_path(screenshot.filename)}"
+master_snapshot = Watirmark::Screenshot::MasterAlbum.new(master, screenshot)
+Watirmark::Screenshot.compare_screenshots(master_snapshot, screenshot)
 end
 ```
 
@@ -32,8 +29,8 @@ RSpec.configure do |runner|
   def compare_screenshot(master)
     raise "No master screenshot defined!" unless master
     screenshot = Watirmark::Screenshot.take
-    master_snapshot = Watirmark::Screenshot::Master.new(master, screenshot)
-    screenshot.md5.should == master_snapshot.md5
+    master_snapshot = Watirmark::Screenshot::MasterAlbum.new(master, screenshot)
+    Watirmark::Screenshot.compare_screenshots(master_snapshot, screentshot)
   end
 end
 ```
