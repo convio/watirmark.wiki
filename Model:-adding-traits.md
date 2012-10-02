@@ -42,8 +42,10 @@ module UserDonations
   end
 
   TeamRaiserDonorModel = Watirmark::Model::Base.new(*TeamRaiserDonorView.keywords) do
-    default.first_name {"first_#{uuid}"}
-    default.last_name {"last_#{uuid}"}
+    default.first_name     {"first_#{uuid}"}
+    default.last_name      {"last_#{uuid}"}
+    default.reg_user_name  {"user_#{uuid}"}
+    default.reg_password   {"password"}
     traits :billing_address, :credit_card
   end
 end
