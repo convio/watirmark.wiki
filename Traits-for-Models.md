@@ -1,31 +1,51 @@
-This feature allows the tester to create traits for models that can then be shared across models.
+There are times where you'd like to be able to share sets of defaults across models. You can accomplish this by packaging defaults into 'traits' which can be reused across model definitions. 
 
 ```ruby
 module Watirmark::Model
-  trait :baker_family do
-    default.middle_name {"#{uuid}"}
-    default.last_name   {"Baker"}
+  trait :some_trait_name do
+    default.keyword_name {value}
+  end
+end
+```
+
+These traits are global to the Watirmark::Model namespace so be careful that you're using names that are generic but won't collide. This can then be included in a model definition. 
+
+```ruby
+Model = Watirmark::Model::Base.new(*keywords) do
+  traits :some_trait_name   # you can declare one or more traits here
+end
+```
+
+
+
+Here's a more practical example of how traits could be used:
+
+```ruby
+module Watirmark::Model
+  trait :billing_address do
+    default.billing_street {"555 Main St"}
+    default.billing_city   {"Austin"}
+    default.billing_state  {"TX"}
+    default.billing_zip    {"78758"}
   end
 
-  trait :baker_credit_card do
+  trait :credit_card do
     default.cardnumber {4111111111111111}
   end
 end
-```
-Here, the traits :baker_family and :baker_credit_card are created and have the default values created. These values can then be used in the creation of models by calling `traits` followed by the trait names
 
-```ruby
-@model_a = Watirmark::Model::Base.new(:first_name, :last_name, :middle_name, :cardnumber) do
-  default.first_name {"Joe"}
-  traits :baker_family, :baker_credit_card
+module UserDonations
+  DonorModel = Watirmark::Model::Base.new(*DonorView.keywords) do
+    default.first_name {"first_#{uuid"}
+    default.last_name {"last_#{uuid"}
+    traits :billing_address, :credit_card
+  end
+
+  TeamRaiserDonorModel = Watirmark::Model::Base.new(*TeamRaiserDonorView.keywords) do
+    default.first_name {"first_#{uuid"}
+    default.last_name {"last_#{uuid"}
+    traits :billing_address, :credit_card
+  end
 end
-
-@model_b = Watirmark::Model::Base.new(:first_name, :last_name, :middle_name, :cardnumber) do
-  default.first_name {"Jane"}
-  traits :baker_family, :baker_credit_card
-end
 ```
 
-@model_a will now have the first name Joe and have the last name Baker with its uuid as its middle name. @model_b will also have the same last name, Baker, and its uuid as its middle name, but will have a different first name Jane.
-
-This feature will clean up some code that have similar traits.
