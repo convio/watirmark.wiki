@@ -2,13 +2,13 @@ Screenshots and Comparing to Masters
 ===
 Taking snapshots in webdriver is simple.
 
-```
+```ruby
 Page.browser.screenshot.save filename
 ```
 
 This is great for debug and we're trying to get this functionality into all of our test html output. That said, there are times where we want to compare the output with a known-good master copy to make sure that nothing has changed. The Watirmark::Screenshot module was designed to handle this case. 
 
-```
+```ruby
 require 'watirmark/screenshot'
 screenshot = Watirmark::Screenshot.take
 master_snapshot = Watirmark::Screenshot::MasterAlbum.new(master, screenshot)
@@ -24,7 +24,7 @@ RSpec Usage
 ---
 Add a #compare_screenshot method to your runner
 
-```
+```ruby
 RSpec.configure do |runner|
   def compare_screenshot(master)
     raise "No master screenshot defined!" unless master
@@ -37,7 +37,7 @@ end
 
 In your spec files you can add a call to the method, comparing the current screen contents with a master screenshot
 
-```    
+```ruby    
 compare_screenshot File.dirname(__FILE__) + "/masters/some-descriptive-filename.png"
 ```
 
@@ -46,7 +46,7 @@ compare_screenshot File.dirname(__FILE__) + "/masters/some-descriptive-filename.
 Cucumber Usage
 ---
 
-```    
+```cucumber    
 Then /^the screenshot should match (.+)/ do |filename|
   if Watirmark::Configuration.instance.compare_screenshots
     master = "features/masters/#{filename.strip.gsub(/\s+/,'_').gsub(/[\/\\]/, '-').downcase}.png"
