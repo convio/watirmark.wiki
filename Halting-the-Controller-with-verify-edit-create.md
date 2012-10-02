@@ -1,7 +1,7 @@
 This feature allows the tester to stop the controller during verify, edit, or create when a block of code inputted returns true. 
 
 For example: 
-```
+```ruby
 c = DonationUser.new(DonationUserModel.new)
 c.verify_until {  DonationUserBillingView.zip.present?  }
 c.edit_until   {  DonationUserBillingView.zip.present?  }
