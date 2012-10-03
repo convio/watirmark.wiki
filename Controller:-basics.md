@@ -38,23 +38,74 @@ The most common set of actions are #create, #edit, #verify and #delete. Each of 
 There are times when you want to perform part of a CRUD operation and then stop. Please see this page for more details: [Controller: halting execution](https://github.com/convio/watirmark/wiki/Controller:--halting-execution-during-verify,-edit,-create)
 
 ## Other methods
-The following methods will only delegate to the view: #delete, #copy, #restore, #archive, #activate, #deactivate, #publish, #unpublish
+The following methods will only delegate to the view and are provided as convenience methods: #delete, #copy, #restore, #archive, #activate, #deactivate, #publish, #unpublish
 
 # Overriding default behavior
 Many times, this will just work out of the box but in a lot of applications there are some elements that need special handling, such as firing a javascript event before populating or normalizing the input value. Below are the available methods you can use to modify the controller to accomplish these tasks.
 
-## 
-  # Override getting the keywords from the view and just use these keywords.
-  # This is useful if there's a quickcreate or some path where the edit and
-  # create screens are different
-  keyword :keyword1, :keyword2, ...
+# Using callbacks
 
-  # When running the populate/verify methods, ignore these
-  # keywords. Note that buttons and links won't get called
-  # so you don't need to add them here, as they will just get ignored
+The controller has a built-in set of callbacks that will fire if you define the callback method. These are extremely useful for cases where the behavior of an html element deviates from the general case. 
 
-  reject :keyword1, :keyword2, ...
+## KEYWORD_value hook
+This is great for cases where you want to normalize the string so the value is always formatted properly. (Note that this can cause issues when you want to force a failure when inputs are not well-formed)
 
+'''ruby
+  # for the keyword :currency
+  def currency_value
+    "$#{@model.currency}"
+  end
+```
+
+## before_KEYWORD hook
+Executes an action before a keyword is populated
+
+'''ruby
+  # for the keyword :profile_image
+  def before_profile_image
+    @view.image.fire_event('OnChange')
+  end
+```
+## after_KEYWORD hook
+Executes an action after a keyword is populated
+
+'''ruby
+  # for the keyword :profile_image
+  def after_profile_image
+    @view.upload_button.click
+  end
+```
+
+## populate_KEYWORD hook
+Overrides the population of a given keyword
+
+'''ruby
+  # for the keyword :teamdivisions
+  def populate_teamdivisions
+    @model.teamdivisions.each do |team|
+      @view.teamdivision.set team
+    end
+  end
+```
+
+## verify_KEYWORD hook
+Overrides the verificationof a given keyword
+
+'''ruby
+  # for the keyword :image
+  def verify_image
+    if @view.uploadimage.exists?
+      assert @model.image == 'nil'
+    elsif @view.uploaddifferentimage.exists?
+      assert @model.image != 'nil'
+    end
+  end
+```
+
+## Overriding default population and verification
+There are some cases where you want to add some additional handling or override the default behavior of the controller. The blunt instrument equivalent is to modify the method.
+
+```ruby
   # Override how the controller populates.
   def populate_data
     super # to call the default populate
@@ -67,101 +118,11 @@ Many times, this will just work out of the box but in a lot of applications ther
     # do something
   end
 
-  # Change the model value for a keyword. Note that this
-  # will both set the value using this and will verify
-  # as if this is the model value so you shouldn't have to
-  # override the verification unless they differ
-  #
-  # def #{keyword}_value; # do something; end
-
-  def currency_value
-    "$#{@model.currency}"
-  end
-
-  # Override verification for a given element.
-  # In this example the file_field that sets the value is blank
-  # when we verify so we just check that an image was uploaded
-  # by looking at what buttons appear
-  #
-  # def verify_#{keyword}; # do something; end
-
-  def verify_image
-    if @view.uploadimage.exists?
-      assert @model.image == 'nil'
-    elsif @view.uploaddifferentimage.exists?
-      assert @model.image != 'nil'
-    end
-  end
-
-
-  # Override data population for a given element.
-  # In this case we have a model value that maps
-  # to a keyword that has no proc and we override
-  # things here
-  #
-  # def populate_#{keyword}; # do something; end
-
-  def populate_teamdivisions
-    @model.teamdivisions.each do |team|
-      @view.teamdivision.set team
-      close_dialog_if_exists { @view.adddivbutton.click_no_wait }
-      Watir::Waiter.wait_until do
-        @view.divisionname(team).exists?
-      end
-    end
-  end
-
-  # Add behavior before an element is set (populate only)
-  #
-  # def before_#{keyword}; # do something; end
-
-  def before_image
-    @view.image.fire_event('OnChange')
-  end
-
-  # Add behavior after an element is set (populate only)
-  #
-  # def after_#{keyword}; # do something; end
-
-  def after_image
-    @view.upload_button.click
-  end
-
   # Override the default submit behavior which is
   # to click a Save/Next/Finish button.
   def submit
     @view.completebutton.click
   end
+```
 
-  # Override the default submit behavior for a process page
-  def process_page_[some_page_name]
-    @view.completebutton.click
-  end
-
-  # Add behaviour before a process page is executed
-  def before_process_page_[some_page_name]
-    @view.somelink.click
-  end
-
-  ### METHODS FROM Watirmark::WebPage ###
-
-  def create; end                  # navigates to the create page and runs populate_data
-  def edit; end                    # navigates to the edit page and runs populate_data
-  def verify; end                  # navigates to the edit page and runs verify_data
-  def check_create_defaults; end   # navigates to the create page and runs verify_data
-
-  ANY other methods should be created in the controller and delegated to the View:
-
-  def delete; @view.delete; end
-  def archive; @view.archive; end
-  ...etc...
-
-  # These methods will be called if defined.
-  def before_all; end              # runs before any record is read.
-  def before_each; end             # runs before each record (row/col)
-  def after_each; end              # runs after each record (row/col)
-  def after_all; end               # runs after all records processed
-
-end
-=end rdoc
 
