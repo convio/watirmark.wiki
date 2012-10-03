@@ -1,3 +1,5 @@
+# Stop partway through population or verification
+
 This feature allows the tester to stop the controller during verify, edit, or create when a block of code inputted returns true. 
 
 For example: 
