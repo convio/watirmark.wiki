@@ -50,7 +50,7 @@ The controller has a built-in set of callbacks that will fire if you define the 
 ## KEYWORD_value hook
 This is great for cases where you want to normalize the string so the value is always formatted properly. (Note that this can cause issues when you want to force a failure when inputs are not well-formed)
 
-'''ruby
+```ruby
   # for the keyword :currency
   def currency_value
     "$#{@model.currency}"
@@ -60,7 +60,7 @@ This is great for cases where you want to normalize the string so the value is a
 ## before_KEYWORD hook
 Executes an action before a keyword is populated
 
-'''ruby
+```ruby
   # for the keyword :profile_image
   def before_profile_image
     @view.image.fire_event('OnChange')
@@ -69,7 +69,7 @@ Executes an action before a keyword is populated
 ## after_KEYWORD hook
 Executes an action after a keyword is populated
 
-'''ruby
+```ruby
   # for the keyword :profile_image
   def after_profile_image
     @view.upload_button.click
@@ -79,7 +79,7 @@ Executes an action after a keyword is populated
 ## populate_KEYWORD hook
 Overrides the population of a given keyword
 
-'''ruby
+```ruby
   # for the keyword :teamdivisions
   def populate_teamdivisions
     @model.teamdivisions.each do |team|
@@ -91,7 +91,7 @@ Overrides the population of a given keyword
 ## verify_KEYWORD hook
 Overrides the verificationof a given keyword
 
-'''ruby
+```ruby
   # for the keyword :image
   def verify_image
     if @view.uploadimage.exists?
