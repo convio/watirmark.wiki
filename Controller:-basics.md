@@ -17,6 +17,12 @@ Contact.new.create
 
 In the simplest case, that's ALL you need. Most of the information needed to populate fields should be contained in your View.
 
+If you want to pass in a model to the class and not use the default model, you can use
+
+```ruby
+Contact.new(model).create
+```
+
 # Actions
 Actions are the commands you send to the controller. Watirmark bundles in some default actions for you and makes the assumption that you've handled the navigation in a well-formed way. 
 
