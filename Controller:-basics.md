@@ -40,9 +40,6 @@ The #populate_data method goes through the keywords in the view and for every ke
 ## create, edit, verify
 The most common set of actions are #create, #edit, #verify and #delete. Each of these delegates to the view for navigation and then will complete the action as described above
 
-## create, edit, verify with interrupt
-There are times when you want to perform part of a CRUD operation and then stop. Please see this page for more details: [Controller: halting execution](https://github.com/convio/watirmark/wiki/Controller:--halting-execution-during-verify,-edit,-create)
-
 ## Other methods
 The following methods will only delegate to the view and are provided as convenience methods: #delete, #copy, #restore, #archive, #activate, #deactivate, #publish, #unpublish
 
