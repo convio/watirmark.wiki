@@ -29,7 +29,7 @@ def create
 end
 '''
 
-#populate_data goes through the keywords in the view and for every keyword that has a value set in the model, it will populate that value. #verify_data similarly will verify the current value of the element on the web page matches what you provided in the model.
+The #populate_data method goes through the keywords in the view and for every keyword that has a value set in the model, it will populate that value. The #verify_data method will verify the current value of the element on the web page matches what you provided in the model.
 
 ## create, edit, verify
 The most common set of actions are #create, #edit, #verify and #delete. Each of these delegates to the view for navigation and then will complete the action as described above
