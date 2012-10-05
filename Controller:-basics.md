@@ -46,65 +46,6 @@ The following methods will only delegate to the view and are provided as conveni
 # Overriding default behavior
 Many times, this will just work out of the box but in a lot of applications there are some elements that need special handling, such as firing a javascript event before populating or normalizing the input value. Below are the available methods you can use to modify the controller to accomplish these tasks.
 
-# Using callbacks
-
-The controller has a built-in set of callbacks that will fire if you define the callback method. These are extremely useful for cases where the behavior of an html element deviates from the general case. 
-
-## KEYWORD_value hook
-This is great for cases where you want to normalize the string so the value is always formatted properly. (Note that this can cause issues when you want to force a failure when inputs are not well-formed)
-
-```ruby
-  # for the keyword :currency
-  def currency_value
-    "$#{@model.currency}"
-  end
-```
-
-## before_KEYWORD hook
-Executes an action before a keyword is populated
-
-```ruby
-  # for the keyword :profile_image
-  def before_profile_image
-    @view.image.fire_event('OnChange')
-  end
-```
-## after_KEYWORD hook
-Executes an action after a keyword is populated
-
-```ruby
-  # for the keyword :profile_image
-  def after_profile_image
-    @view.upload_button.click
-  end
-```
-
-## populate_KEYWORD hook
-Overrides the population of a given keyword
-
-```ruby
-  # for the keyword :teamdivisions
-  def populate_teamdivisions
-    @model.teamdivisions.each do |team|
-      @view.teamdivision.set team
-    end
-  end
-```
-
-## verify_KEYWORD hook
-Overrides the verificationof a given keyword
-
-```ruby
-  # for the keyword :image
-  def verify_image
-    if @view.uploadimage.exists?
-      assert @model.image == 'nil'
-    elsif @view.uploaddifferentimage.exists?
-      assert @model.image != 'nil'
-    end
-  end
-```
-
 ## Overriding default population and verification
 There are some cases where you want to add some additional handling or override the default behavior of the controller. The blunt instrument equivalent is to modify the method.
 
