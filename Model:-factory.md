@@ -1,4 +1,4 @@
-Factory is another way of creating a model class within Watirmark. It does the same thing that `Watirmark::Model::Base.new` does, but it formats it in a way that makes it easier to comprehend while reading the code.
+Factory is another way of creating a model class within Watirmark. It does the same thing that `Watirmark::Model::Base.new` does, which creates a Model Class, but it formats it in a way that makes it easier to comprehend while reading the code.
 
 An example of how factory works:
 ```ruby
