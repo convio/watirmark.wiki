@@ -42,31 +42,3 @@ The most common set of actions are #create, #edit, #verify and #delete. Each of 
 
 ## Other methods
 The following methods will only delegate to the view and are provided as convenience methods: #delete, #copy, #restore, #archive, #activate, #deactivate, #publish, #unpublish
-
-# Overriding default behavior
-Many times, this will just work out of the box but in a lot of applications there are some elements that need special handling, such as firing a javascript event before populating or normalizing the input value. Below are the available methods you can use to modify the controller to accomplish these tasks.
-
-## Overriding default population and verification
-There are some cases where you want to add some additional handling or override the default behavior of the controller. The blunt instrument equivalent is to modify the method.
-
-```ruby
-  # Override how the controller populates.
-  def populate_data
-    super # to call the default populate
-    # do something
-  end
-
-  # Override how the controller verifies.
-  def verify_data
-    super # to call the default verify
-    # do something
-  end
-
-  # Override the default submit behavior which is
-  # to click a Save/Next/Finish button.
-  def submit
-    @view.completebutton.click
-  end
-```
-
-
