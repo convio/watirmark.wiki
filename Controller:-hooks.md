@@ -55,3 +55,31 @@ Overrides the verificationof a given keyword
   end
 ```
 
+# When all else fails
+
+## Overriding default population and verification
+There are some cases where you want to add some additional handling or override the default behavior of the controller. The blunt instrument equivalent is to modify the method. This is almost always the very last resort and you should try to use something from above. When you do this you generally short-circuit a lot of what the MVC framework gives you unless you're judicious of when you do this. 
+
+```ruby
+  # Override how the controller populates.
+  def populate_data
+    super # to call the default populate
+    # do something
+  end
+
+  # Override how the controller verifies.
+  def verify_data
+    super # to call the default verify
+    # do something
+  end
+
+  # Override the default submit behavior which is
+  # to click a Save/Next/Finish button.
+  def submit
+    @view.completebutton.click
+  end
+```
+
+
+
+
