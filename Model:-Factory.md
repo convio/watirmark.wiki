@@ -2,19 +2,17 @@ Factory is another way of creating a model class within Watirmark. It does the s
 
 An example of how factory works:
 ```ruby
-
-Container = Watirmark::Model.factory do        
-    keywords :name, :value, :text
-    traits :some_trait
-    model SomeModel          
+SingleDonorModel  = Watirmark::Model.factory do        
+    keywords *SingleDonorModelView.keywords
+    traits :donor_address
+    model_type Donor         
     defaults do
-        name {"A"}
-        value {4}
-        text {"HELLO WORLD"}
+        first_name {"John"}
+        last_name  {"Smith"}
     end
 end
 ```
-This factory will create a class Container. 
+This factory will create a class SingleDonorModel  . 
 
 The keywords are now in the format `keywords :keyword, ...` instead of putting them in the initialize parameter, `Watirmark::Model::Base.new(:keyword, ...)`
 
