@@ -23,10 +23,12 @@ Here's a more practical example of how traits could be used:
 ```ruby
 module Watirmark::Model
   trait :billing_address do
-    default.billing_street {"555 Main St"}
-    default.billing_city   {"Austin"}
-    default.billing_state  {"TX"}
-    default.billing_zip    {"78758"}
+    defaults do
+      billing_street {"555 Main St"}
+      billing_city   {"Austin"}
+      billing_state  {"TX"}
+      billing_zip    {"78758"}
+    end
   end
 
   trait :credit_card do
@@ -36,18 +38,21 @@ end
 
 module UserDonations
   DonorModel = Watirmark::Model::Base.new(*DonorView.keywords) do
-    default.first_name {"first_#{uuid}"}
-    default.last_name {"last_#{uuid}"}
     traits :billing_address, :credit_card
+    defaults do
+      first_name {"first_#{uuid}"}
+      last_name {"last_#{uuid}"}
+    end
   end
 
   TeamRaiserDonorModel = Watirmark::Model::Base.new(*TeamRaiserDonorView.keywords) do
-    default.first_name     {"first_#{uuid}"}
-    default.last_name      {"last_#{uuid}"}
-    default.reg_user_name  {"user_#{uuid}"}
-    default.reg_password   {"password"}
     traits :billing_address, :credit_card
+    defaults do
+      first_name     {"first_#{uuid}"}
+      last_name      {"last_#{uuid}"}
+      reg_user_name  {"user_#{uuid}"}
+      reg_password   {"password"}
+    end
   end
 end
 ```
-
