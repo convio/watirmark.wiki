@@ -3,9 +3,7 @@ There are times where you'd like to be able to share sets of defaults across mod
 ```ruby
 module Watirmark::Model
   trait :some_trait_name do
-    defaults do
-      keyword_name {value}
-    end
+    keyword_name {value}
     traits :nested_trait #This is only if you want to have nested traits
   end
 end
@@ -26,16 +24,14 @@ Here's a more practical example of how traits could be used:
 ```ruby
 module Watirmark::Model
   trait :billing_address do
-    defaults do
-      billing_street {"555 Main St"}
-      billing_city   {"Austin"}
-      billing_state  {"TX"}
-      billing_zip    {"78758"}
-    end
+    billing_street {"555 Main St"}
+    billing_city   {"Austin"}
+    billing_state  {"TX"}
+    billing_zip    {"78758"}
   end
 
   trait :credit_card do
-    default.cardnumber {4111111111111111}
+    cardnumber {4111111111111111}
   end
 end
 
