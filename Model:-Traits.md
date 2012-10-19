@@ -1,9 +1,12 @@
-There are times where you'd like to be able to share sets of defaults across models. You can accomplish this by packaging defaults into 'traits' which can be reused across model definitions. 
+There are times where you'd like to be able to share sets of defaults across models. You can accomplish this by packaging defaults into 'traits' which can be reused across model definitions. The traits themselves can also take traits.
 
 ```ruby
 module Watirmark::Model
   trait :some_trait_name do
-    default.keyword_name {value}
+    defaults do
+      keyword_name {value}
+    end
+    traits :nested_trait #This is only if you want to have nested traits
   end
 end
 ```
