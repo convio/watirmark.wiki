@@ -3,7 +3,7 @@ Factory is another way of creating a model class within Watirmark. It does the s
 An example of how factory works:
 ```ruby
 SingleDonorModel  = Watirmark::Model.factory do        
-    keywords *SingleDonorModelView.keywords
+    keywords SingleDonorModelView.keywords
     traits :donor_address
     model_type Donor         
     defaults do
