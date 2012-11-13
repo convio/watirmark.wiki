@@ -1,3 +1,5 @@
+We use code generators to make development of common tasks a little faster. The code is located in the generators directory in your project root but is run using script/generate.
+
 # Model-View-Controler Generation
 
 This generator is used to create a strawman Model-View-Controller workflow.
