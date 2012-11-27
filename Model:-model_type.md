@@ -8,13 +8,13 @@ Donation < Watirmark::WebPage::Controller
   @view = DonationView
 end
 
-SingleDonorModel = Watirmark::Model.factory do
-  keywords *SingleDonorModelView.keywords
+class SingleDonorModel < Watirmark::Model.factory 
+  keywords SingleDonorModelView.keywords
   model_type Donor
 end
 
-RecurringDonorModel = Watirmark::Model.factory do
-  keywords *RecurringDonorModelView.keywords
+class RecurringDonorModel < Watirmark::Model.factory 
+  keywords RecurringDonorModelView.keywords
   model_type Donor
 end
 ```
