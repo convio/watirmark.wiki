@@ -12,7 +12,7 @@ end
 These traits are global to the Watirmark::Model namespace so be careful that you're using names that are generic but won't collide. This can then be included in a model definition. 
 
 ```ruby
-Model = Watirmark::Model::Base.new(*keywords) do
+class MyModel < Watirmark::Model::Factory
   traits :some_trait_name   # you can declare one or more traits here
 end
 ```
@@ -36,7 +36,8 @@ module Watirmark::Model
 end
 
 module UserDonations
-  DonorModel = Watirmark::Model::Base.new(*DonorView.keywords) do
+  class DonorModel < Watirmark::Model::Factory
+    keywords DonorView.keywords
     traits :billing_address, :credit_card
     defaults do
       first_name {"first_#{uuid}"}
@@ -44,7 +45,8 @@ module UserDonations
     end
   end
 
-  TeamRaiserDonorModel = Watirmark::Model::Base.new(*TeamRaiserDonorView.keywords) do
+  class TeamRaiserDonorModel < Watirmark::Model::Factory
+    keywords TeamRaiserDonorView.keywords 
     traits :billing_address, :credit_card
     defaults do
       first_name     {"first_#{uuid}"}
