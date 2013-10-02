@@ -4,6 +4,6 @@ The [Pages](https://github.com/convio/watirmark/wiki/_pages) tab has a lot of us
 
 # Overview
 
-Watirmark takes a page out of Rails, adopting a Model/View/Controller architecture where the Model defines your input data, the View uses the Page object pattern and defines how you can interact with a given webpage and the Controller drives the automation and populates forms using the Model and the View. 
+Watirmark takes a page out of Rails, adopting a Model/View/Controller architecture where the Model defines your input data, the View uses the Page Object pattern and defines how you can interact with a given webpage and the Controller drives the automation and populates forms using the Model and the View. 
 
 
